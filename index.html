@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c3f1d" />
+  <meta name="description" content="Інтерактивний атлас і тренажер: гори, хребти та рівнини України й світу." />
+  <title>Атлас-тренажер: гори та рівнини України й світу</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%94%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Гори та рівнини</h1>
+      <span class="subtitle">Довідник і тренажер номенклатури</span>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Режим роботи">
+      <button id="modeGuideBtn" class="mode-btn active" type="button" aria-pressed="true">📖 Довідник</button>
+      <button id="modeTrainerBtn" class="mode-btn" type="button" aria-pressed="false">🎯 Тренажер</button>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Фільтри та налаштування карти">
+    <div class="field">
+      <label for="regionFilter">Регіон</label>
+      <select id="regionFilter">
+        <option value="eurasia">Євразія</option>
+        <option value="north_america">Північна Америка</option>
+        <option value="south_america">Південна Америка</option>
+        <option value="australia_oceania">Австралія та Океанія</option>
+        <option value="africa">Африка</option>
+        <option value="antarctica">Антарктида</option>
+        <option value="ocean">Світовий океан</option>
+        <option value="ukraine">Україна</option>
+        <option value="world">Увесь світ</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="typeFilter">Тип об'єкта</label>
+      <select id="typeFilter">
+        <option value="all">Усі типи</option>
+        <option value="peak">Вершини</option>
+        <option value="range">Гірські системи / хребти</option>
+        <option value="plains">Рівнини (низовини, височини)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="basemapSelect">Карта</label>
+      <select id="basemapSelect">
+        <option value="physical">Фізична (кольорова)</option>
+        <option value="relief">Рельєф (чистий)</option>
+        <option value="none">Без підкладки</option>
+      </select>
+    </div>
+
+    <div class="field" id="labelModeField">
+      <label for="labelModeSelect">Підписи</label>
+      <select id="labelModeSelect">
+        <option value="names">Назви</option>
+        <option value="numbers">Номери зі списку</option>
+        <option value="off">Без підписів</option>
+      </select>
+    </div>
+
+    <label class="chip" for="countriesToggle">
+      <input id="countriesToggle" type="checkbox" checked />
+      <span>Назви країн</span>
+    </label>
+
+    <div class="field" id="sessionField" hidden>
+      <label for="sessionLengthSelect">Завдань</label>
+      <select id="sessionLengthSelect">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+      </select>
+    </div>
+
+    <div class="quick-actions" role="group" aria-label="Швидкі переходи">
+      <button id="zoomUkraineBtn" class="ghost-btn" type="button">🇺🇦 Україна</button>
+      <button id="fitSelectionBtn" class="ghost-btn" type="button">⤢ Уся вибірка</button>
+      <button id="zoomWorldBtn" class="ghost-btn" type="button">🌍 Світ</button>
+    </div>
+  </section>
+
+  <main id="workspace" class="workspace">
+    <section class="map-column">
+      <div id="map" class="map-box" role="application" aria-label="Інтерактивна карта"></div>
+      <div id="legend" class="legend" aria-label="Легенда"></div>
+    </section>
+
+    <div
+      id="splitResizer"
+      class="split-resizer"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Змінити ширину панелі"
+      tabindex="0"
+      title="Потягніть, щоб змінити ширину панелі (подвійний клік — скинути)"
+    ></div>
+
+    <aside id="infoPanel" class="info-panel" aria-live="polite"></aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p class="noscript">Для роботи атласу потрібен JavaScript. Увімкніть його у налаштуваннях браузера.</p>
+  </noscript>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="data/mountains.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
